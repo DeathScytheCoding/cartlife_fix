@@ -176,6 +176,7 @@ Add a checkbox here whenever a fix has a remaining check for a natural playthrou
 
 - [ ] **B1a — Cream cheese quiz.** With exactly four entries on the menu, accept a cream cheese order and start preparation. All four answers should fit in their rows. Pick “Cream Cheese” and finish the sale.
 - [ ] **B1a — PB+J quiz.** If a PB+J order comes up, check that “PB+J Bagel” fits on one row and that picking it advances to assembly.
+- [ ] **Cart map marker.** In a fresh Vinny run, open the map before getting the pushcart and check that no stand marker appears. Get the pushcart from Alice, leave it inside Georgetown Machinery, then open the map from the Collins District street and check that “Stand is here” points to Collins District. Move the cart to another mapped district, park it, and check that the marker follows it to the new location.
 
 ## Future UI improvements
 
