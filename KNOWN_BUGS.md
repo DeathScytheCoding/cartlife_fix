@@ -217,4 +217,15 @@ Add a checkbox here whenever a fix has a remaining check for a natural playthrou
 ## Future UI improvements
 
 - Add AM/PM indicators to the transit menu times so players can tell morning and evening departures apart.
-- Add Logan as the fourth vendor in the character-select carousel. Show a question mark while he is locked. Unlock him after the player finishes Andrus’s and Melanie’s playthroughs and reaches a qualifying checkpoint in Vinny’s story. Choose the Vinny checkpoint when implementing the unlock.
+- Consider adding Logan as the fourth vendor in the character-select carousel, with a question mark while locked. One earlier idea was to unlock him after Andrus's and Melanie's playthroughs and a qualifying Vinny checkpoint; the unlock structure remains undecided (see the Logan campaign epic below).
+
+## Future development
+
+### Logan campaign restoration
+
+- **Status:** Deferred, post-stabilization expansion. Keep this work outside active bug-fixing sprints until the existing game, original campaigns, and save system are sufficiently stable.
+- **Preservation and research:** Inventory and preserve surviving original AGS scripts, rooms, sprites, animations, dialogue, and other Logan assets before changing them. Record what is restored from original material separately from newly authored content, and investigate the surviving implementation before deciding what is missing.
+- **Gameplay and integration:** Restore, complete, and test Logan's F2-accessible route, including hot dog supplies, preparation and sales, cart purchasing and upgrades, dialogue, dreams, his home, and character selection, save, load, and continue behavior. Test normal play and campaign outcomes alongside the existing vendors.
+- **Story and progression:** Develop his campaign around his former advertising career, caring for his sick father, and running his hot dog business. Create events, objectives, consequences, and endings that balance these responsibilities and fit Hofmeier's grounded, understated tone. Distinguish documented original ideas from new interpretations; do not assume the surviving campaign is complete.
+- **Character unlocks:** One proposed future structure would unlock Vinny by completing Logan's story. This is an open proposal, not a decision; reconcile it with the earlier Logan unlock idea above before implementation. Consider an optional classic compatibility mode that retains the original character-selection behavior.
+- **References:** Hofmeier's [2013 interview](https://brindlebrothers.blogspot.com/2013/03/pulling-off-psychic-kiss-conversation.html) describes Logan's cut backstory. The original source includes the [F2 selection shortcut](https://github.com/gondur/cartlife_src/blob/master/cartlife/room1.asc) and [global scripts](https://github.com/gondur/cartlife_src/blob/master/cartlife/GlobalScript.asc); inventory and verify the actual project assets during research.
