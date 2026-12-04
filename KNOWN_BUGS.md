@@ -151,8 +151,11 @@ The strongest new evidence is about register interaction timing: both the develo
 ### Vinny's map points to Franklin while his cart is in Alice's shop
 
 - Reproduction: start a fresh Vinny run, talk to Alice at Georgetown Machinery until “Got Pushcart!” appears, and leave the cart inside. Open the map. The player confirmed the cart was sitting in the shop while the “Stand is here” marker pointed to 5th and Franklin.
-- Expected: show the cart at Georgetown Machinery, or hide the marker if that location cannot be shown.
-- Source lead: Alice's handoff puts the cart in room 12. The map updates the marker only for listed rooms, and room 12 is absent. Verify the marker before pickup, after pickup in the shop, and after parking the cart in a mapped room.
+- Expected: show the cart at the Collins District map point, which serves Georgetown Machinery.
+- Cause: Alice's handoff parks the cart in room 12. The map had no marker position for that room and could show the marker at its previous or default position.
+- Change: the map uses the Collins District point for the shop and sets marker visibility and position together. It hides the marker when there is no cart, the player is pushing it, the cart is in the room the player just left, or the map has no point for the cart's room.
+- Validation: game version `0.0.0.1` compiled in AGS `3.6.3.17` with existing event-linkage warnings. An isolated game run started before the handoff, ran Alice's dialogue, and opened the map through the Collins street exit. Revision `326a7dd` showed Franklin and the fixed build showed Collins. Additional map visits checked the hidden marker before acquisition, after moving a cart from Franklin to an unmapped room, while pushing, and while leaving the cart in the room the player just left. The marker correctly reappeared at Franklin, Downtown, and Vinny's home when the cart was parked there.
+- **Fixed** in the tested AGS scenario. Screenshots confirmed that “Stand is here” moved from Franklin to Collins. Loading a save made on the map immediately after the handoff in the original build also refreshed the marker to Collins in the fixed build.
 - Earlier report: Alice opened the regular sales menu on a prior run with the same Franklin marker. That run may have resumed existing progress with the cart already in the shop. A skipped handoff has not been independently reproduced.
 
 ### Some NPCs stop at Vinny's cart without starting an order
