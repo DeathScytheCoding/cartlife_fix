@@ -127,6 +127,7 @@ ALSO: This game uses the font "HOOGE" by Nicholay Dubina and Craig Kroeger, whic
     - Fixed the register key-jangling failure. Rapid clicks during the key swing, drawer opening, or customer cash slide no longer fail the sale. Bills and coins now reuse empty slots, and an interrupted sale clears the register for the next customer.
     - Fixed customer payments that fell short of the price or showed less cash than the register counted. Checkout uses whole cents and keeps the drawer open after a wrong amount so the player can correct it. Verified that Alice’s register upgrade shows the correct change after installation and after reloading a save.
     - Fixed a progression blocker in Andrus’s cat search. Su Chin remains available after a visit to the motel office, and the game can recover if she was already missing in a saved game.
+    - Fixed toothbrushing ignoring WASD keys. A and D now alternate the brushing strokes, and S works as Down Arrow for the spit step. The arrow keys still work.
     - See [Known Bugs](KNOWN_BUGS.md) for reproduction steps, validation results, and open reports.
 
 - #####  "Open Sores" 0.1 - 2017-06-30
