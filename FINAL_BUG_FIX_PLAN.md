@@ -14,8 +14,8 @@ Status source: the `KNOWN_BUGS.md` summary table on `master` at `278530e`. Thirt
 
 | Bug | Known information | Next step |
 | --- | --- | --- |
-| NEW-004 intermittent missing newspaper deliveries | Playthrough 1: Wed missing (awake near stand across night/day, contract held), Thu present (entered district 6 a.m.), Fri missing (awake 5 a.m. outside district, renewed contract before arrival), Sat/Sun present (arrived after 5 a.m.). Same-room occupancy is not required to fail. Sleeping through 5 a.m. appeared to work. Code: `GlobalScript.asc:3957-3962` (5:00 a.m. check, contract test, stack placement, Friday expiration). Friday contract state at exactly 5 a.m. unconfirmed. | Compare awake and asleep clock processing, skipped minutes, stack placement/visibility and Friday renewal. Acceptance: one eligible delivery per day, no loss or duplicates across save/load. |
-| NEW-006 Meadow stands at the delivery location all day | Friday, after the morning contract payment; papers also missing. Relationship to NEW-004 unproven. | Work alongside NEW-004: inspect NPC scheduling, the special stand encounter and stale movement/dialogue state. |
+| NEW-004 intermittent missing newspaper deliveries | **Fixed, Needs review.** Both days reproduced. Wednesday: a bus ride started between 4 and 5 a.m. skipped the exact 5:00 minute the delivery checked. Friday: a wake between midnight and 2:59 a.m. expired the contract before the 5 a.m. delivery (`room29.asc`). Delivery now runs once per day at or after 5 a.m. in `GlobalScript.asc`, with a room-entry safety net that restores a delivered stack if it goes missing. The fix and seeded validation are in `KNOWN_BUGS.md`. | Run the NEW-004 checklist item in normal play. |
+| NEW-006 Meadow stands at the delivery location all day | Friday, after the morning contract payment; papers also missing. The missing papers are explained by NEW-004's Friday expiry; Meadow's behavior is not. | Inspect NPC scheduling, the special stand encounter and stale movement/dialogue state. |
 | NEW-002 cannot sleep after recovering the cat | Unconfirmed. Recurred with a full rest bar after waking near nightfall. Same arc as N1. | Verify sleep eligibility first; if the restriction is intended, add explanatory feedback only. |
 | NEW-001 / NEW-003 clipped dialogue / Wednesday display | NEW-001: fourth and later dialogue lines clipped at the top, first seen in the tutorial, no screenshot kept. NEW-003: Wednesday display clipped, screenshot is in the test chat. Do not assume a shared cause. | Reproduce each; check every weekday for NEW-003. Cosmetic, low severity. |
 
@@ -42,7 +42,7 @@ Shared code area: `GlobalScript.asc` around 14300-14590 (`changebillslot`, `chan
 
 ### Recommended order
 
-1. NEW-004, then NEW-006, in one pass.
+1. NEW-006 (NEW-004 is fixed and awaiting its playthrough check).
 2. NEW-002, then NEW-001/NEW-003.
 3. Register cluster (Tier 2), starting with the Needs-review playthrough checks.
 4. Content audit (B2 and the product reports).
