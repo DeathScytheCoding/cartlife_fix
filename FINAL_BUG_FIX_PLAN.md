@@ -4,7 +4,7 @@ Prepared 2026-12-03 against revision `2e90c207bd6b41460fda7fd487b001d4dc6a8d87` 
 
 This is the execution entry point for a future coding agent. Implementation requires a later user instruction. The current work covers investigation and planning. Comparison edits were made in temporary copies. Repository gameplay scripts, project settings, rooms and assets were preserved.
 
-Use [BUG_FIX_PLAN.md](BUG_FIX_PLAN.md) for detailed register, bagel, inventory and warning analysis. Use [COMPLEX_BUG_DIAGNOSIS.md](COMPLEX_BUG_DIAGNOSIS.md) for tracing instructions and [KNOWN_BUGS.md](KNOWN_BUGS.md) for report provenance and reproduction status. The findings here supersede earlier statements that the cases below had only source evidence or required a larger-model handoff. Historical reports can describe several independent defects.
+Use [BUG_FIX_PLAN.md](cartlife_fix%20docs/Archive/BUG_FIX_PLAN.md) for detailed register, bagel, inventory and warning analysis. Use [COMPLEX_BUG_DIAGNOSIS.md](cartlife_fix%20docs/Archive/COMPLEX_BUG_DIAGNOSIS.md) for tracing instructions and [KNOWN_BUGS.md](KNOWN_BUGS.md) for report provenance and reproduction status. The findings here supersede earlier statements that the cases below had only source evidence or required a larger-model handoff. Historical reports can describe several independent defects.
 
 ## Evidence and limits
 
