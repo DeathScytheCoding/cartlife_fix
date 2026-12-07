@@ -51,7 +51,7 @@ This ledger collects historical player reports and tracks their status against t
 | NEW-004 intermittent missing newspaper deliveries | Unresolved | Playthrough 1 saw missing deliveries on Wednesday and Friday. See [playthrough 1](#andrus-playthrough-1-2026-12-06). |
 | NEW-006 Meadow stands at the delivery location all day | Unresolved | Playthrough 1, Friday. Relationship to NEW-004 unproven. |
 | NEW-001 and NEW-003 clipped dialogue and Wednesday display | Unresolved | Playthrough 1 observations; causes not established. |
-| NEW-005 toothbrushing accepts arrows but not WASD | Unresolved | Playthrough 1 observation; no fix is recorded. |
+| NEW-005 toothbrushing accepts arrows but not WASD | Needs review | Fix is in the repository: A/D alternate the side-to-side brushing and S spits as Down does. Not yet compiled in AGS or played; the eKeyA/eKeyD/eKeyS constants are unverified in the engine. |
 | NEW-002 cannot sleep after recovering the cat | Unresolved | Unconfirmed; verify sleep eligibility before changing behavior. |
 
 ## Reports from GitHub Issue 2
@@ -127,7 +127,7 @@ Source: [Andrus playthrough 1](cartlife_fix%20docs/Playthrough%20Summaries/andru
 
 - **NEW-001.** Fourth and later dialogue lines are slightly clipped at the top, first noticed in the tutorial. No screenshot was kept.
 - **NEW-003.** Wednesday display is clipped; a screenshot was supplied in the test chat. Check every weekday. Do not assume a common cause with NEW-001.
-- **NEW-005.** Toothbrushing accepts arrow keys but not WASD. Add equivalent inputs and audit other minigames.
+- **NEW-005.** Toothbrushing accepts arrow keys but not WASD. Fixed: A and D now alternate the brushing strokes like Left and Right, and S works as Down for the spit step in `cartlife/GlobalScript.asc` (toothbrushing block). Audit other minigames for the same gap.
 - **NEW-002 (unconfirmed).** The player could not sleep after recovering the cat, and recovered the next day. It recurred with a full rest bar after waking near nightfall. Verify sleep eligibility before changing behavior, and consider explanatory feedback if the restriction is intended.
 
 ## Updating This Ledger
