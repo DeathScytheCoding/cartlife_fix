@@ -76,7 +76,7 @@ These comments are leads for later review, not proof that a defect remains in th
 
 - The historical `gMake` comment referred to [hot-dog topping refusals](#h1-hot-dog-refusal-and-plain-fallback). The same symptom had a separate cause in [Melanie's Americano orders](#americano-preparation-after-an-officer-leaves).
 - The old `Kyam.sellRandom()` comment gave no symptom. Testing the marked conversation identified [a repeat-order selection defect](#kyams-repeat-orders-on-a-two-item-menu).
-- `cartlife/CustomFunctions.asc:9758` — describes a “fatality” bug as seeming fixed in an April 30 update, while retaining the note. This is the only explicit source comment suggesting a fix; it is not runtime-verified.
+- `cartlife/CustomFunctions.asc:9454` (in `closeupshop()`) — describes a “fatality” bug as seeming fixed in an April 30 update, while retaining the note. This is the only explicit source comment suggesting a fix. Investigated 2026-12-07: views 68 and 70 contain every loop the nearby animation calls use, and a seeded AGS 3.6.3.17 probe (Andrus at Franklin, `closeupshop()` with an empty queue, 2–3 and 8 queued customers, a walking customer, and two back-to-back calls) produced no script error or hang. The symptom is still unreproduced, so the status stays Unresolved.
 - The Basilica source note points to Rebecca's early morning route in `cartlife/room2.asc`. The existing guard passed a seeded check. A separate path through the same room could still trigger the reported error during [Rebecca's breakfast wake scene](#g1-rebeccas-breakfast-wake-crash).
 - A debug comment in `cartlife/GlobalScript.asc` points to Bramford's Permits topic. See [Bramford's permit dialogue](#bramfords-permit-dialogue) for the behavior reproduced from that lead.
 
