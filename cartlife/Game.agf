@@ -41624,7 +41624,7 @@
           </InventoryItem>
           <InventoryItem>
             <CursorImage>1214</CursorImage>
-            <Description xml:space="preserve">Blueberries</Description>
+            <Description>Blueberries</Description>
             <HotspotAlignment>MiddleCenter</HotspotAlignment>
             <HotspotX>0</HotspotX>
             <HotspotY>0</HotspotY>
@@ -41644,7 +41644,7 @@
           </InventoryItem>
           <InventoryItem>
             <CursorImage>1214</CursorImage>
-            <Description xml:space="preserve">Blueberries</Description>
+            <Description>Blueberries</Description>
             <HotspotAlignment>MiddleCenter</HotspotAlignment>
             <HotspotX>0</HotspotX>
             <HotspotY>0</HotspotY>
@@ -41664,7 +41664,7 @@
           </InventoryItem>
           <InventoryItem>
             <CursorImage>1211</CursorImage>
-            <Description xml:space="preserve">Cheddar</Description>
+            <Description>Cheddar</Description>
             <HotspotAlignment>MiddleCenter</HotspotAlignment>
             <HotspotX>0</HotspotX>
             <HotspotY>0</HotspotY>
@@ -41684,7 +41684,7 @@
           </InventoryItem>
           <InventoryItem>
             <CursorImage>1211</CursorImage>
-            <Description xml:space="preserve">Cheddar</Description>
+            <Description>Cheddar</Description>
             <HotspotAlignment>MiddleCenter</HotspotAlignment>
             <HotspotX>0</HotspotX>
             <HotspotY>0</HotspotY>
@@ -224721,6 +224721,70 @@ stop
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
               <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="9995" Width="482" Height="338" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>E:\Software Projects\cartlife_fix\tools\bagel_art\blueberries_card.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>338</ImportHeight>
+              <ImportWidth>482</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="9994" Width="40" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>E:\Software Projects\cartlife_fix\tools\bagel_art\blueberries_icon.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>40</ImportHeight>
+              <ImportWidth>40</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="9996" Width="482" Height="338" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>E:\Software Projects\cartlife_fix\tools\bagel_art\cheddar_card.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>338</ImportHeight>
+              <ImportWidth>482</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="9997" Width="40" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>E:\Software Projects\cartlife_fix\tools\bagel_art\cheddar_icon.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>40</ImportHeight>
+              <ImportWidth>40</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
         </Sprites>
