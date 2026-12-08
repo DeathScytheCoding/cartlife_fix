@@ -34,7 +34,7 @@ This ledger collects historical player reports and tracks their status against t
 | Historical report of a broken tutorial after speaking to a passerby | Unresolved | The speaker mix-up was reproduced and fixed under T1. The report does not specify where progress stopped. |
 | NEW-007 Andrus Sunday out-of-memory crash and unloadable autosave | Needs review | Per-frame script String churn cut about 110-fold; the affected save loads after `tools/repair_save_handles.py`. On 2026-12-07 the user compiled the branch build and played the repaired save through Monday and the motel to the credits. Long-session saves from this build are untested, and the engine's handle growth is reduced, not eliminated. Playthrough 1 did not record its build; the 2026-12-07 run used the branch build. |
 | Movement stuck at screen boundary | Needs review | Fixed a reproduced right edge lock on the travel walkway. Playthrough 1 passed a walkway trip without a cart; cart and invalid-position save recovery remain untested. The historical report does not identify a room or route. |
-| Blueberry and jalapeño-and-cheese bagel recipes cannot be made | Unresolved | The recipe book documents them, but the game has no blueberry, nutmeg, or cheddar items and no cookery button for either bagel. Content that was apparently never implemented; no fix recorded. See [cream cheese and bagel ingredients](#cream-cheese-and-bagel-ingredients-2026-12-07). |
+| Blueberry and jalapeño-and-cheese bagel recipes cannot be made | Needs review | Blueberries and Cheddar were added as ingredients (shop, mixer, special bagel) and passed a seeded AGS 3.6.3.17 probe for purchase, mixing, boiling, and baking. Uses placeholder art and **breaks old saves**. Nutmeg and garlic are not wired, and the jalapeño bagel is still unreachable (next row). Manual playthrough pending. See [blueberry and cheddar bagels](#blueberry-and-cheddar-bagels-2026-12-07). |
 | Cream-cheese preparation instructions (no “blend” action found) | Closed (not a bug) | The recipe book page says to boil milk and buttermilk, strain, then “Blend w/salt”; the quantities match `cb_creamcheese_OnClick`, and “blend” is the mix action. See [cream cheese and bagel ingredients](#cream-cheese-and-bagel-ingredients-2026-12-07). |
 | Occasional scripting error / unspecified second-day game-ending behavior | Unresolved | Reports lack actionable reproduction details; no fix is recorded. |
 | Register negative balance, failed opening, blocked transaction, and cash/save corruption reports | Unresolved | Historical reports beyond the specific R1–R4 reproduced fixes remain unresolved or unverified. |
@@ -56,6 +56,7 @@ This ledger collects historical player reports and tracks their status against t
 | NEW-005 toothbrushing accepts arrows but not WASD | Needs review | Fixed and passed seeded AGS 3.6.3.17 checks for Andrus and Melanie with WASD and arrows; `master` failed with WASD. Real keyboard input and natural bedtime flow remain pending. |
 | WASD parity for the coffee minigame and carousel; door-region menu guards | Needs review | Fixed and passed seeded AGS checks: Americano grind-to-serve and carousel A/D, and the room 12 door ignores Up while gMake is open (master opened it). Other drinks, real keyboard input, and the other door rooms (only compiled) remain pending. |
 | NEW-002 cannot sleep after recovering the cat | Closed (not a bug) | Intended rest gate: the motel bed only offers sleep when the rest bar is below 60 of 120 (`room7.asc:778`). The player's bar was full. See [NEW-002](#other-playthrough-reports). |
+| Special bagel ingredients unreachable in the mixer (Jalapeño, Chili, Ketchup, Mustard, Relish, Sauerkraut, Cinnamon, Camphor, Taco) | Unresolved | `dynamiteBagels()` has recipes for them, but their items have no mixer branch (`mixthis`), so the recipes cannot be made. Found while adding the blueberry and cheddar bagels. See [blueberry and cheddar bagels](#blueberry-and-cheddar-bagels-2026-12-07). |
 
 ## Reports from GitHub Issue 2
 
@@ -205,6 +206,25 @@ Source review plus the recipe book pages, which were extracted from `acsprset.sp
 - **Cream cheese (matches the code).** `cb_creamcheese_OnClick` (`GlobalScript.asc`, “Cookery”) takes 2 buttermilk, 1 salt, and 4 milk for 10 portions, the quantities on page 6/7. The “blend” step in the report is the mix action. Plain bagels (`cb_Bagelp_OnClick`) also match page 2/7. No defect found, so the instructions report is closed.
 - **Blueberry and jalapeño-and-cheese bagels (not implemented).** The scripts and `Game.agf` have no blueberry or nutmeg item, no cheddar item, and no cookery button other than plain bagels and cream cheese. Vinny's bagel menu offers only plain, cream cheese, toasted, and lox with capers (`CustomFunctions.asc:7686-7689`). Jalapeños exist only as a hot-dog topping. Garlic appears only in unrelated dialogue. The book therefore documents bagels the player cannot make, which matches the Steam reply that the ingredients were unavailable. Whether to hide those pages, add the items, or leave them as flavor is a design decision.
 - **Not covered.** Normal play (reaching the book, the mixer path), and any other place the player is told these bagels exist.
+### Blueberry and cheddar bagels (2026-12-07)
+
+- **Report.** The recipe book (sprites 1202-1208) lists Blueberry bagels and Jalapeño and Cheese bagels, but the game had no blueberry, nutmeg, or cheddar items and no way to make either bagel.
+- **Existing design.** Vinny's "dynamic bagelry" (`dynamiteBagels()` in `GlobalScript.asc`) makes a special bagel batch from bagel dough plus one extra ingredient, with four menu slots (`spcBagels1`-`4`) that already handle pricing, stock, and sales. The pipeline is Mix (dough, then dough plus one ingredient), Boil, then Bake.
+- **Change.** Added `Blueberries`, `bBlueberries`, `Cheddar`, and `bCheddar` inventory items (IDs 228-231 in `Game.agf`) with stock counters in `CustomFunctions.asc`. The Superstore (`Jenny`) and Bigby (`cTimothy`) now sell them for $3.49/$2.99 and $3.99/$3.49 per 12 portions. `mixthis` accepts them, and the mixer recipes produce "Blueberry Bagel" and "Cheddar Bagel".
+- **Placeholder art.** There is no blueberry or cheddar art, so the items borrow the Grape Jelly and Cream Cheese sprites. The mixer and shop pick their branch from sprite numbers, so the new items use two script flags (`mixnew`, `buynew`) instead; `buynew` is cleared by the two items whose stickers they borrow.
+- **Not included.** The book's second ingredients (nutmeg in the blueberry bagel; jalapeños and garlic in the cheese bagel) are not wired. The mixer takes one extra ingredient.
+- **Saves.** New inventory items and script variables change the saved data, so saves from earlier builds will probably not load. This was accepted for this change; it was not tested against a real save.
+- **Validation (2026-12-07, seeded probe, AGS 3.6.3.17, Andrus debug start in room 5).** The probe called the real shop, mixer, boil, and bake handlers.
+
+  | Step | Result |
+  | --- | --- |
+  | Buy blueberries, cheddar, then jelly (control) | Stock 12, 12, then 25 jelly; money fell by each price; inventory items appeared; no cross-effects |
+  | Add each ingredient to the mixer with dough | One ingredient in the mixer; the right counter fell; jelly control used the jelly path |
+  | Mix, boil, bake | Special dough, special bagel dough, then 12 bagels |
+  | Special bagel slots | "Blueberry Bagel", "Cheddar Bagel", and "Grape Bagel" (control) in slots 1-3 |
+
+- **Not covered.** Selling the new bagels to customers, the shop shelf layout with two more items, run-out handling, new-game reset, real keyboard and mouse input, and saving and loading.
+- **Status.** Fixed, Needs review.
 
 ## Updating This Ledger
 

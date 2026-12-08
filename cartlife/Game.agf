@@ -41622,6 +41622,86 @@
               <Event Index="4" />
             </Interactions>
           </InventoryItem>
+          <InventoryItem>
+            <CursorImage>1214</CursorImage>
+            <Description xml:space="preserve">Blueberries</Description>
+            <HotspotAlignment>MiddleCenter</HotspotAlignment>
+            <HotspotX>0</HotspotX>
+            <HotspotY>0</HotspotY>
+            <ID>228</ID>
+            <Image>1214</Image>
+            <Name>Blueberries</Name>
+            <PlayerStartsWithItem>False</PlayerStartsWithItem>
+            <Properties />
+            <Interactions>
+              <ScriptModule>GlobalScript.asc</ScriptModule>
+              <Event Index="0">Blueberries_Look</Event>
+              <Event Index="1" />
+              <Event Index="2">Blueberries_Talk</Event>
+              <Event Index="3" />
+              <Event Index="4" />
+            </Interactions>
+          </InventoryItem>
+          <InventoryItem>
+            <CursorImage>1214</CursorImage>
+            <Description xml:space="preserve">Blueberries</Description>
+            <HotspotAlignment>MiddleCenter</HotspotAlignment>
+            <HotspotX>0</HotspotX>
+            <HotspotY>0</HotspotY>
+            <ID>229</ID>
+            <Image>1214</Image>
+            <Name>bBlueberries</Name>
+            <PlayerStartsWithItem>False</PlayerStartsWithItem>
+            <Properties />
+            <Interactions>
+              <ScriptModule>GlobalScript.asc</ScriptModule>
+              <Event Index="0">bBlueberries_Look</Event>
+              <Event Index="1" />
+              <Event Index="2" />
+              <Event Index="3" />
+              <Event Index="4" />
+            </Interactions>
+          </InventoryItem>
+          <InventoryItem>
+            <CursorImage>1211</CursorImage>
+            <Description xml:space="preserve">Cheddar</Description>
+            <HotspotAlignment>MiddleCenter</HotspotAlignment>
+            <HotspotX>0</HotspotX>
+            <HotspotY>0</HotspotY>
+            <ID>230</ID>
+            <Image>1211</Image>
+            <Name>Cheddar</Name>
+            <PlayerStartsWithItem>False</PlayerStartsWithItem>
+            <Properties />
+            <Interactions>
+              <ScriptModule>GlobalScript.asc</ScriptModule>
+              <Event Index="0">Cheddar_Look</Event>
+              <Event Index="1" />
+              <Event Index="2">Cheddar_Talk</Event>
+              <Event Index="3" />
+              <Event Index="4" />
+            </Interactions>
+          </InventoryItem>
+          <InventoryItem>
+            <CursorImage>1211</CursorImage>
+            <Description xml:space="preserve">Cheddar</Description>
+            <HotspotAlignment>MiddleCenter</HotspotAlignment>
+            <HotspotX>0</HotspotX>
+            <HotspotY>0</HotspotY>
+            <ID>231</ID>
+            <Image>1211</Image>
+            <Name>bCheddar</Name>
+            <PlayerStartsWithItem>False</PlayerStartsWithItem>
+            <Properties />
+            <Interactions>
+              <ScriptModule>GlobalScript.asc</ScriptModule>
+              <Event Index="0">bCheddar_Look</Event>
+              <Event Index="1" />
+              <Event Index="2" />
+              <Event Index="3" />
+              <Event Index="4" />
+            </Interactions>
+          </InventoryItem>
         </InventoryItems>
       </InventoryItemFolder>
     </InventoryItems>
