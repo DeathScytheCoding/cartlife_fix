@@ -164,7 +164,6 @@ import int maxque;
 import int queposition;
 import int blueberries_remaining;
 import int cheddar_remaining;
-import int jalacheese_remaining;
 import float BlueberryCost;
 import float CheddarCost;
 import float spent_blueberry;
