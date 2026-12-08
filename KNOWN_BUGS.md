@@ -56,7 +56,7 @@ This ledger collects historical player reports and tracks their status against t
 | NEW-005 toothbrushing accepts arrows but not WASD | Needs review | Fixed and passed seeded AGS 3.6.3.17 checks for Andrus and Melanie with WASD and arrows; `master` failed with WASD. Real keyboard input and natural bedtime flow remain pending. |
 | WASD parity for the coffee minigame and carousel; door-region menu guards | Needs review | Fixed and passed seeded AGS checks: Americano grind-to-serve and carousel A/D, and the room 12 door ignores Up while gMake is open (master opened it). Other drinks, real keyboard input, and the other door rooms (only compiled) remain pending. |
 | NEW-002 cannot sleep after recovering the cat | Closed (not a bug) | Intended rest gate: the motel bed only offers sleep when the rest bar is below 60 of 120 (`room7.asc:778`). The player's bar was full. See [NEW-002](#other-playthrough-reports). |
-| Special bagel ingredients unreachable in the mixer (Jalapeño, Chili, Ketchup, Mustard, Relish, Sauerkraut, Cinnamon, Camphor, Taco) | Unresolved | `dynamiteBagels()` has recipes for them, but their items have no mixer branch (`mixthis`), so the recipes cannot be made. Found while adding the blueberry and cheddar bagels. See [blueberry and cheddar bagels](#blueberry-and-cheddar-bagels-2026-12-07). |
+| Special bagel ingredients unreachable in the mixer (Jalapeño, Chili, Ketchup, Mustard, Relish, Sauerkraut, Cinnamon, Camphor, Taco) | Needs review | Jalapeño, Chili, Ketchup, Mustard, Relish and Sauerkraut (hot-dog toppings) now have `mixthis` branches, so the existing `dynamiteBagels()` recipes can be made. Cinnamon, Camphor and Taco Seasoning remain unreachable: they have no stock counters and cannot be bought. The full project compiled in AGS 3.6.3.17 and passed a seeded probe (2026-12-08); no playthrough yet. See [mixer condiment ingredients](#mixer-condiment-ingredients-2026-12-08). |
 
 ## Reports from GitHub Issue 2
 
@@ -224,6 +224,15 @@ Source review plus the recipe book pages, which were extracted from `acsprset.sp
   | Special bagel slots | "Blueberry Bagel", "Cheddar Bagel", and "Grape Bagel" (control) in slots 1-3 |
 
 - **Not covered.** Selling the new bagels to customers, the shop shelf layout with two more items, run-out handling, new-game reset, real keyboard and mouse input, and saving and loading.
+- **Status.** Fixed, Needs review.
+
+### Mixer condiment ingredients (2026-12-08)
+
+- **Cause.** `dynamiteBagels()` and the special-dough code in `Button20_OnClick` already handled these ingredients, but the mixer's `mixthis`, `AddIt`, `increase_mix_OnClick` and `UpdateQuants` had no branch for them, and their `_Look` handlers never opened the mixer.
+- **Change.** Added `mixnew` codes 3-8 for Chilli, Jalapenos, Ketchup, Mustard, Relish and Sauerkraut, with `x` counters reset in `chefblank`. Each `_Look` handler calls `mixthis` while the mixer is open. The add dialogue uses each item's own inventory icon.
+- **Not included.** Cinnamon, Camphor and Taco Seasoning (no counters, not for sale). The book's second ingredients are still not wired.
+- **Validation (2026-12-08, seeded probe, AGS 3.6.3.17, Andrus debug start in room 5).** The probe set the mixer open with plain dough, then called the real `_Look` handler, `increase_mix_OnClick`, `AddIt`, mix, boil and bake for each condiment, with Cheddar as a control. Every case: `_Look` opened the add dialogue with the right `mixnew` code, stock fell 20 to 19, the ingredient joined the mixer, mixing gave special dough, boiling gave special bagel dough, and baking put 12 bagels in slot 1 with the expected name (Chili, Jalapeno, Ketchup, Mustard, Relish and Kraut Bagel; Cheddar Bagel for the control). `master` has no branch for them, so its `mixthis` falls through to the no-match sound.
+- **Not covered.** Selling the new bagels, the icon appearance in the add dialogue, run-out handling, save/load, and real mouse input.
 - **Status.** Fixed, Needs review.
 
 ## Updating This Ledger
