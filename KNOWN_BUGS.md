@@ -58,6 +58,7 @@ This ledger collects historical player reports and tracks their status against t
 | NEW-002 cannot sleep after recovering the cat | Closed (not a bug) | Intended rest gate: the motel bed only offers sleep when the rest bar is below 60 of 120 (`room7.asc:778`). The player's bar was full. See [NEW-002](#other-playthrough-reports). |
 | Special bagel ingredients unreachable in the mixer (Jalapeño, Chili, Ketchup, Mustard, Relish, Sauerkraut, Cinnamon, Camphor, Taco) | Needs review | Jalapeño, Chili, Ketchup, Mustard, Relish and Sauerkraut (hot-dog toppings) now have `mixthis` branches, so the existing `dynamiteBagels()` recipes can be made. Cinnamon, Camphor and Taco Seasoning remain unreachable: they have no stock counters and cannot be bought. The full project compiled in AGS 3.6.3.17 and passed a seeded probe (2026-12-08); no playthrough yet. See [mixer condiment ingredients](#mixer-condiment-ingredients-2026-12-08). |
 | Jalapeño and cheese bagel (recipe book page 4) | Needs review | Jalapeños and cheddar can now be mixed into a Jalapeno Cheese item (1 each makes 6 portions) that is added to bagel dough, giving a "Jalapeno Cheese Bagel". Garlic from the book is not wired. Uses a placeholder icon (cheddar's) and **breaks old saves** (new inventory item). Passed a seeded AGS 3.6.3.17 probe; manual playthrough pending. See [jalapeño and cheese combo](#jalapeño-and-cheese-combo-2026-12-08). |
+| Recipe book pages list ingredients the game does not have | Unresolved | The book (sprites 1202-1208, Vinny's `Recipebook_V`) shows nutmeg on page 3 (blueberry bagels) and garlic on page 4 (jalapeño and cheese), and the "PB+J?" note, but the mixer makes those bagels without nutmeg or garlic, and PB+J is a sale-time topping. Planned fix: erase the unimplemented pieces from the page art so the book matches the real recipes. This edits sprites in `acsprset.spr` (binary assets). See [recipe book accuracy](#recipe-book-accuracy-2026-12-08). |
 
 ## Reports from GitHub Issue 2
 
@@ -245,6 +246,14 @@ Source review plus the recipe book pages, which were extracted from `acsprset.sp
 - **Validation (2026-12-08, seeded probe, AGS 3.6.3.17, Andrus debug start in room 5).** Jalapeños and cheddar went into the mixer through their Look handlers. Mixing gave the item (6 portions); with dough, its Look handler opened the add dialogue (stock 6 to 5), then mix, boil and bake gave 12 "Jalapeno Cheese Bagel" in slot 1. Controls: jalapeño alone still gave "Jalapeno Bagel"; 2 jalapeños with 1 cheddar did not make the combo.
 - **Not covered.** Selling the bagel, the placeholder icon and item description card, run-out handling, save/load, and real mouse input.
 - **Status.** Fixed, Needs review.
+
+### Recipe book accuracy (2026-12-08)
+
+- **Request.** Erase pieces of the recipe book pages so they reflect the recipes the game actually has.
+- **Known mismatches.** Page 3 (blueberry bagels) lists nutmeg, which the mixer does not take. Page 4 (jalapeño and cheese) lists garlic, which is not wired, and shows "PB+J?", which is a sale-time topping, not a baked bagel. Pages 2 (plain bagels) and 6/7 (cream cheese) match the code. Page 5/7 (personal notes) and 7/7 (lox and capers) were not compared.
+- **Also check.** Whether the page quantities for blueberries, cheddar and jalapeños should be shown, since the mixer recipes now use one of each per batch.
+- **Scope.** Editing pages 1202-1208 means changing `acsprset.spr`, `sprindex.dat` and the rebuilt `acpsprset_DECOMPRESSME.part*.rar`, so it is a binary-asset change that the pull request must call out.
+- **Status.** Unresolved; nothing changed yet.
 
 ## Updating This Ledger
 
