@@ -20,7 +20,7 @@ https://sourceforge.net/projects/cartlife/
 
 Cart Life was originally written in AGS 3.2.1. This checkout builds and runs on the AGS 3.6 series, with Windows build and gameplay checks verified on AGS 3.6.3.17. Open `cartlife/Game.agf` in the AGS editor to compile and run the game.
 
-You will need to decompress the multi-part .rar file `acpsprset_DECOMPRESSME.*.rar` to get teh acpsprset, which is the sprites file. Extract it into `cartlife/`: `acsprset.spr` is the file the game uses. The archive also holds a `BACKUPS_do_not_use/` folder with older copies of the sprite file; the game ignores them (see the `README_BACKUPS.txt` inside).
+You will need to decompress the multi-part .rar file `acpsprset_DECOMPRESSME.*.rar` to get teh acpsprset, which is the sprites file. Extract it into `cartlife/`: `acsprset.spr` is the file the game uses. The placeholder bagel ingredient art is also kept as PNGs in `tools/bagel_art/`. The archive also holds a `BACKUPS_do_not_use/` folder with older copies of the sprite file; the game ignores them (see the `README_BACKUPS.txt` inside).
 
 ## Contributing
 
@@ -134,6 +134,14 @@ ALSO: This game uses the font "HOOGE" by Nicholay Dubina and Craig Kroeger, whic
     - Fixed the coffee-making minigame ignoring WASD keys. A and D, W, and S now work alongside the arrow keys for each step.
     - Fixed the character-select carousel ignoring A and D. Both now move between characters alongside the arrow keys.
     - Fixed the W and S keys bypassing open-menu checks that the arrow keys respected in room scripts. The Up and Down keys now behave the same for both key sets.
+    - Fixed Meadow, Bramford and other passersby freezing at the stand. A passerby already walking in the room could be picked again, which stopped their walk and left them outside the queue until closing. A misplaced condition also let Meadow appear in Franklin's passerby list; Franklin now uses its own list.
+    - Fixed Vinny standing frozen at Andrus's stand without joining the queue. His permit-swap visit now waits for an open stand and walks past like other customers, and accepting or declining the trade removes him from the queue so customers behind him are served.
+    - Fixed the tops of the fourth and later lines of dialogue being clipped in the customer speech box. The main font's line spacing now matches the typing animation, so multi-line text in other boxes sits 1 pixel further apart.
+    - Fixed the main menu clipping the day name on Wednesday. The menu shows the full name centered without a watch, and a three-letter abbreviation beside the clock with one.
+    - Fixed The Three starting a second drink on top of an open drink-making minigame when they order two or more of one drink. Each unit is now made and sold in turn.
+    - Added blueberry and cheddar as ingredients for Vinny's special bagels. Both can be bought, mixed into bagel dough, boiled and baked into new bagel batches. They use placeholder art, and saves from before this change will probably not load.
+    - Made the hot-dog condiments usable as special bagel ingredients. Chili, jalapeno, ketchup, mustard, relish and sauerkraut can be added to bagel dough in the mixer, giving a bagel batch named for the condiment.
+    - Added a jalapeno and cheese bagel from the recipe book. Mixing a jalapeno and a cheddar beside bagel dough makes a mixer-only item that the next mix folds into the dough. It uses placeholder art, and saves from before this change will probably not load.
     - See [Known Bugs](KNOWN_BUGS.md) for reproduction steps, validation results, and open reports.
 
 - #####  "Open Sores" 0.1 - 2017-06-30
