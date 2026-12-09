@@ -189,7 +189,7 @@ For B2, the source implements boil, strain, mix and chill, and binds the Mix act
 
 For U3, `Spin` caps selection at index 13 with 15 items, and 1,000 engine selections never selected index 14. The visible menu has 14 controls, so first establish whether a fifteenth item is supported and reachable. If supported, align menu capacity and selection/dispatch; if capped, enforce the cap consistently. Handle an empty menu by clearing selection and cancelling dispatch. Kyam's marked `sellRandom` line has no demonstrated Kyam-specific failure. Test his 1/2/3/max-item paths and log the actual selected index before changing them.
 
-For U4, this checkout calls `NewScores(3,1)` unconditionally on startup to enable the Everything Edition. Room 1 uses `playstate_bonus` to gate Vinny. Ending routes also contain legacy unlock logic. Verify Vinny on a fresh score file and after each ending against the intended edition. The historical unlock-after-Melanie report does not yet justify an edition-lock change.
+For U4, this checkout is the Everything Edition by decision, so it calls `NewScores(3,1)` unconditionally on startup; the Vinny unlock is intended and needs no change. Room 1 uses `playstate_bonus` to gate Vinny. Ending routes also contain legacy unlock logic. Verify Vinny on a fresh score file and after each ending against the intended edition. The historical unlock-after-Melanie report does not yet justify an edition-lock change.
 
 For G1, Rebecca is placed in room 2 before the basilica animation. Exercise early return/wake paths as Melanie and retain the guard unless an actual failing stack points there.
 
