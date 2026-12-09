@@ -143,6 +143,7 @@ ALSO: This game uses the font "HOOGE" by Nicholay Dubina and Craig Kroeger, whic
     - Made the hot-dog condiments usable as special bagel ingredients. Chili, jalapeno, ketchup, mustard, relish and sauerkraut can be added to bagel dough in the mixer, giving a bagel batch named for the condiment.
     - Added a jalapeno and cheese bagel from the recipe book. Mixing a jalapeno and a cheddar beside bagel dough makes a mixer-only item that the next mix folds into the dough. It uses placeholder art, and saves from before this change will probably not load.
     - Crossed out the recipe book ingredients the game does not have. Nutmeg on the blueberry bagel page and garlic on the jalapeno and cheese page now have a hand-drawn line through them, so the book matches what the mixer makes.
+    - Fixed Nelly's newspaper offer at a price of exactly $0.05. Andrus's conversation with her used to end with the speech box stuck open; she now asks for a free paper, as she does at any higher price.
     - See [Known Bugs](KNOWN_BUGS.md) for reproduction steps, validation results, and open reports.
 
 - #####  "Open Sores" 0.1 - 2017-06-30
